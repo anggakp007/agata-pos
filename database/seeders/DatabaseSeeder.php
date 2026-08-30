@@ -40,6 +40,13 @@ class DatabaseSeeder extends Seeder
             $stock->move($p, $d[4], 'opening_stock', 'opening', null, 'Stok awal demo', $admin->id);
             $products->push($p);
         }
+        $products[0]->units()->create([
+            'name' => 'Dus',
+            'conversion_factor' => 50,
+            'barcode' => '2899999900001',
+            'purchase_price' => 160000,
+            'selling_price' => 190000,
+        ]);
         app(SaleService::class)->checkout(['items' => [['product_id' => $products[0]->id, 'quantity' => 2], ['product_id' => $products[2]->id, 'quantity' => 1]], 'customer_id' => $customer->id, 'payment_method' => 'cash', 'paid_amount' => 20000, 'discount' => 0], $admin);
         app(PurchaseService::class)->create(['supplier_id' => $supplier->id, 'items' => [['product_id' => $products[0]->id, 'quantity' => 50, 'purchase_price' => 3200]], 'paid_amount' => 100000, 'notes' => 'Restock demo'], $admin);
     }

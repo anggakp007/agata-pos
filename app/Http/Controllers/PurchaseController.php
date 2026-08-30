@@ -20,7 +20,7 @@ class PurchaseController extends Controller
 
     public function create(Request $r)
     {
-        $products = Product::where('store_id', $r->user()->store_id)->orderBy('name')->get();
+        $products = Product::where('store_id', $r->user()->store_id)->with('units')->orderBy('name')->get();
         $suppliers = Supplier::where('store_id', $r->user()->store_id)->orderBy('name')->get();
 
         return view('purchases.create', compact('products', 'suppliers'));

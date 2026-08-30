@@ -38,6 +38,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/products', [ProductController::class, 'store'])->name('products.store');
         Route::put('/products/{product}', [ProductController::class, 'update'])->name('products.update');
         Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
+        Route::get('/products/{product}/edit', [ProductController::class, 'edit'])->name('products.edit');
         Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
         Route::resource('purchases', PurchaseController::class)->only(['index', 'create', 'store', 'show']);
         Route::get('/stock-adjustments', [StockController::class, 'index'])->name('stock.index');
@@ -48,6 +49,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/payables/{payable}/pay', [DebtController::class, 'payPayable'])->name('payables.pay');
         Route::get('/reports/sales', [ReportController::class, 'sales'])->name('reports.sales');
         Route::get('/reports/stock', [ReportController::class, 'stock'])->name('reports.stock');
-        Route::get('/reports/{type}',[ReportController::class, 'debts'])->whereIn('type',['receivables', 'payables'])->name('reports.debts');
+        Route::get('/reports/{type}', [ReportController::class, 'debts'])->whereIn('type', ['receivables', 'payables'])->name('reports.debts');
     });
 });

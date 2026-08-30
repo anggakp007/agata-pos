@@ -19,7 +19,16 @@ class MasterController extends Controller
     public function index(Request $r, string $type)
     {
         $model = $this->model($type);
-        $rows = $model::where('store_id', $r->user()->store_id)->when($r->q, fn ($q) => $q->where('name', 'like', '%'.$r->q.'%'))->withSum($type === 'customers' ? 'receivables' : 'payables', 'remaining_amount')->latest()->paginate(15);
+        $query = $model::where('store_id', $r->user()->store_id)
+            ->when($r->q, fn ($q) => $q->where('name', 'like', '%'.$r->q.'%'));
+
+        $query = match ($type) {
+            'customers' => $query->withSum('receivables', 'remaining_amount'),
+            'suppliers' => $query->withSum('payables', 'remaining_amount'),
+            'categories' => $query,
+        };
+
+        $rows = $query->latest()->paginate(15);
 
         return view('master.index', compact('rows', 'type'));
     }
@@ -47,6 +56,6 @@ class MasterController extends Controller
     {
         $this->model($type)::where('store_id', $r->user()->store_id)->findOrFail($id)->delete();
 
-        return back()->with('success','Data dihapus.');
+        return back()->with('success', 'Data dihapus.');
     }
 }

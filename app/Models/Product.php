@@ -22,4 +22,9 @@ class Product extends Model
     {
         return $this->hasMany(StockMovement::class)->latest();
     }
+
+    public function units()
+    {
+        return $this->hasMany(ProductUnit::class)->orderBy('conversion_factor');
+    }
 }

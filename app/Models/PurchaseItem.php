@@ -12,4 +12,9 @@ class PurchaseItem extends Model
     {
         return $this->belongsTo(Product::class);
     }
+
+    public function productUnit()
+    {
+        return $this->belongsTo(ProductUnit::class);
+    }
 }
